@@ -1,0 +1,6 @@
+.vs/
+**/bin/
+**/obj/
+**/local.settings.json
+*.user
+*.suo
