@@ -10,7 +10,7 @@ namespace BookRecommendation_Application.Functions
     public class BookFunctionAPI
     {
         private const string AllowedOrigin =
-            "https://book-recommendation-frontend.vercel.app";
+    "https://book-reccomendation-frontend.vercel.app";
 
         private readonly IBookService _bookService;
         private readonly ILogger<BookFunctionAPI> _logger;
