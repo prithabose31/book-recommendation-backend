@@ -1,18 +1,18 @@
+
 # Build stage
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 
 WORKDIR /src
 
-COPY BookRecommendation_Application.csproj .
-RUN dotnet restore
+COPY BookRecommendation_Application/BookRecommendation_Application.csproj ./BookRecommendation_Application/
+RUN dotnet restore ./BookRecommendation_Application/BookRecommendation_Application.csproj
 
-COPY . .
+COPY BookRecommendation_Application/ ./BookRecommendation_Application/
 
-RUN dotnet publish BookRecommendation_Application.csproj \
+RUN dotnet publish ./BookRecommendation_Application/BookRecommendation_Application.csproj \
     -c Release \
     -o /app/publish \
     --no-restore
-
 
 # Runtime stage
 FROM mcr.microsoft.com/azure-functions/dotnet-isolated:4-dotnet-isolated10.0
